@@ -1,36 +1,25 @@
-# Plantilla de equipo — práctica cooperativa UD1
+# Práctica cooperativa UD1 — HTTP y Hello Server
 
-Este repositorio es el punto de partida técnico para la práctica. La
-[descripción completa, criterios y rúbrica](https://github.com/IES-Rafael-Alberti/dwes/blob/main/ud01-introduccion-entorno-servidor/03-ejercicios/03-practica-cooperativa-2026/README.md)
-prevalece si alguna instrucción de este fichero queda desactualizada.
+Proyecto de equipo basado en la plantilla oficial de DWES UD1 (`dwes-template-ud1-http-hello-server`).
 
-Este repositorio es una plantilla pública. El profesorado crea desde ella un
-repositorio privado por equipo y añade a sus integrantes; el equipo trabaja y
-entrega en ese repositorio privado, no en la plantilla pública. En GitHub, el
-equipo no debe pulsar «Use this template» para trabajar directamente sobre la
-plantilla común.
+## 1. Equipo y reparto de slices
 
-## 1. Completar al crear el repositorio
+- **Equipo:** Pablo y Aarón (2º DAW)
 
-- **Equipo:** nombre o identificador acordado.
-- **Integrantes y usuario GitHub:** completar la tabla.
-- **Responsabilidades/slices:** identificar quién se responsabiliza de cada
-  evidencia; el trabajo puede revisarse en equipo.
-
-| Integrante | Usuario GitHub | Slice o responsabilidad |
+| Integrante | Usuario GitHub | Slice / responsabilidad |
 |---|---|---|
-| Integrante 1 | `@usuario` | HTTP / traza |
-| Integrante 2 | `@usuario` | Endpoint y prueba TDD |
-| Integrante 3 | `@usuario` | Seguridad o error controlado |
-| Integrante 4 (si procede) | `@usuario` | Integración, documentación y apoyo |
+| Pablo | `@pabloreyesleroy07-dotcom` | Endpoint `GET /api/info`, ciclo TDD (rojo-verde), setup e integración |
+| Aarón | `@aarongnaranjo2007-rgb` | Traza HTTP, comandos de cliente REST, error controlado (`404`) y seguridad HTTP |
 
-No añadas contraseñas, tokens, cookies reales, datos personales ni rutas
-locales del equipo.
+## 2. Entorno y versiones
 
-## 2. Preparar y comprobar la línea base
+- **Java:** JDK 25 (OpenJDK 25.0.4.1)
+- **Spring Boot:** 4.0.5
+- **Maven Wrapper:** Apache Maven 3.9.11
 
-Requisitos: JDK 25, Git y acceso inicial a Maven Central. Abre una terminal en
-la raíz del repositorio:
+## 3. Comandos de verificación y arranque
+
+Comprobar entorno y ejecutar las pruebas:
 
 ```bash
 java -version
@@ -38,62 +27,50 @@ java -version
 ./mvnw test
 ```
 
-En Windows, ejecuta `mvnw.cmd --version` y `mvnw.cmd test`. La plantilla debe
-pasar primero las tres pruebas existentes. En esta fase no se modifica aún la
-aplicación: confirma que el entorno y las pruebas de partida funcionan.
+En Windows (PowerShell):
 
-## 3. Repartir y construir evidencias
+```powershell
+java -version
+.\mvnw.cmd --version
+.\mvnw.cmd test
+```
 
-### Slice HTTP
+Arrancar el servidor en local (`http://localhost:8080`):
 
-- Capturar una petición y su respuesta con HTTPie o Insomnia/Postman.
-- Explicar método, ruta, estado, cabeceras y cuerpo.
-- Redactar cualquier cookie, token o valor `Authorization` como
-  `<REDACTED>`.
+```bash
+./mvnw spring-boot:run
+```
 
-### Slice endpoint y TDD
+En Windows:
 
-- Añadir un test para `GET /api/info` **antes** de implementar la ruta.
-- El contrato mínimo del endpoint es JSON con `application` igual a
-  `hello-server` y `purpose` igual a `observe-server-execution`.
-- Ejecutar el test nuevo: debe fallar porque la ruta aún no está implementada,
-  no por un error de compilación.
-- Añadir el cambio mínimo y volver a ejecutar `./mvnw test`.
-- Conservar evidencia textual breve del paso rojo y del paso verde.
+```powershell
+.\mvnw.cmd spring-boot:run
+```
 
-### Slice seguridad/error
+## 4. Resultado de las pruebas
 
-- Probar una ruta inexistente o documentar un error/límite controlado.
-- Justificar una medida HTTP relacionada con la respuesta o la traza.
-- No afirmar que el starter implemente autenticación, roles o una API REST
-  completa.
+Ejecución de `./mvnw test` tras integrar todos los cambios:
 
-## 4. Trabajo en Git y revisión
+```text
+[INFO] Running edu.iesrafaelalberti.dwes.helloserver.HelloControllerTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+```
 
-1. Crear issues pequeños para los slices y asignar responsables.
-2. Trabajar en ramas o commits que permitan identificar las contribuciones.
-3. Revisar cambios de otros integrantes antes de integrar.
-4. Usar el issue de entrega como checklist y cerrar solo lo que esté demostrado.
+Pruebas incluidas en `HelloControllerTest`:
+- `servesGeneratedHtml` (`GET /`)
+- `servesJson` (`GET /api/hello`)
+- `reportsHealth` (`GET /health`)
+- `servesInfo` (`GET /api/info`)
 
-Se incluyen formularios iniciales de issue en `.github/ISSUE_TEMPLATE/`.
-Etiquetas sugeridas para organizar el trabajo: `hito`, `pruebas`, `seguridad`
-y `documentacion`.
+## 5. Evidencias y documentación
 
-## 5. Entrega y defensa
+- **Endpoint y TDD (paso rojo y paso verde):** [docs/tdd-api-info.md](docs/tdd-api-info.md)
+- **Traza HTTP completa y cabeceras:** [docs/traza-http.md](docs/traza-http.md)
+- **Comandos reproducibles de cliente HTTP:** [docs/peticiones-http.md](docs/peticiones-http.md)
+- **Error `404` controlado y medida de seguridad HTTP:** [docs/seguridad-error.md](docs/seguridad-error.md)
 
-- README del equipo actualizado con integrantes, slices, comandos y resultado
-  de las pruebas.
-- Issue de entrega con enlaces y checklist completado.
-- Traza HTTP y cualquier colección/instrucción de cliente necesaria.
-- Cada integrante entrega **individualmente en Moodle el enlace al mismo
-  repositorio** y puede explicar su slice en la defensa de grupo.
-- Aplicar la política de IA indicada en la tarea y las normas de UD1; no usar
-  IA generativa para resolver o redactar esta actividad.
+## 6. Alcance y seguridad
 
-## Alcance del starter
-
-Incluye Spring Boot 4.0.5, JDK 25, Maven Wrapper, un controlador mínimo con
-HTML, JSON y `/health`, y tres pruebas verdes. No incluye la solución de
-`/api/info`, la práctica resuelta, respuestas de cuestionarios ni datos de
-alumnado. CRUD, persistencia, OpenAPI y autenticación completa quedan fuera de
-este ejercicio de UD1.
+- El proyecto expone únicamente los endpoints de demostración (`/`, `/api/hello`, `/health` y `/api/info`). No incluye autenticación, roles, CRUD, OpenAPI ni persistencia.
+- No se han versionado contraseñas, tokens, cookies reales ni rutas locales del equipo; en cualquier traza con valores sensibles se utiliza `<REDACTED>`.
